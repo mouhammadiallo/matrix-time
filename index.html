@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="fr" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#181818" />
+    <meta name="description" content="L'heure exacte de cinq villes du monde sur un afficheur d'aéroport à matrice de points." />
+    <title>Matrix Time, l'heure du monde</title>
+    <script>
+      // Applique le thème enregistré avant le premier affichage, pour éviter un flash.
+      try {
+        const theme = JSON.parse(localStorage.getItem('matrix-time') || '{}').theme
+        if (['light', 'dark', 'green', 'yellow', 'blue'].includes(theme)) document.documentElement.dataset.theme = theme
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
